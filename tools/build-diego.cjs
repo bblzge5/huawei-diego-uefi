@@ -1,6 +1,6 @@
 // Local lk2nd hardware description for Huawei diego. No Nokia/Xiaomi firmware.
 const fs=require('fs'), crypto=require('crypto'), assert=require('assert');
-const src=fs.readFileSync('inputs/lk2nd-msm8952.img'), out=Buffer.from(src);
+const src=fs.readFileSync('../inputs/lk2nd-msm8952.img'), out=Buffer.from(src);
 const hash=(b)=>crypto.createHash('sha256').update(b).digest('hex');
 assert.equal(hash(src),'938d35fa5b2a6702af56b5082d19be2e3196bfec1a17bbc598b75614a9f63b05');
 const start=311412,len=672,old=src.subarray(start,start+len);

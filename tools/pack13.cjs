@@ -1,5 +1,5 @@
 const fs=require("fs"),z=require("zlib"),crypto=require("crypto"),assert=require("assert");
-const original=fs.readFileSync("inputs/boot-original.img");
+const original=fs.readFileSync("../inputs/boot-original.img");
 const dt=original.subarray(10572828,10572828+252517);
 assert.equal(dt.readUInt32BE(0),0xd00dfeed);assert.equal(dt.readUInt32BE(4),dt.length);
 const probe=fs.readFileSync("pe.bin"),efi=fs.readFileSync("volume.bin");

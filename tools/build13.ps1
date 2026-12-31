@@ -1,7 +1,7 @@
 ./timestamp.ps1
 $env:ZIG_GLOBAL_CACHE_DIR=(Resolve-Path zig-cache).Path
 $z=$env:DIEGO_ZIG
-& $z cc -target aarch64-windows-gnu -nostdinc -ffreestanding -fno-stack-protector -Os -fshort-wchar -Iinputs/MdePkg/Include -Iinputs/MdePkg/Include/AArch64 -c board13.c -o board7.obj
+& $z cc -target aarch64-windows-gnu -nostdinc -ffreestanding -fno-stack-protector -Os -fshort-wchar -I../inputs/MdePkg/Include -I../inputs/MdePkg/Include/AArch64 -c board13.c -o board7.obj
 if($LASTEXITCODE){throw 'compile'}
 & $z lld-link /timestamp:0 /entry:EfiMain /machine:arm64 /subsystem:efi_boot_service_driver /nodefaultlib /out:board7.efi board7.obj
 if($LASTEXITCODE){throw 'link'}

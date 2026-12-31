@@ -4,7 +4,7 @@ import struct,sys
 def w(buf,i,fmt,*a):struct.pack_into('<'+fmt,buf,i,*a)
 small='manager' in sys.argv or 'mini' in sys.argv
 real='pe' in sys.argv or small
-media=P('inputs/Media')
+media=P('../inputs/Media')
 total=425984 if real and not small else 73728
 fat=total//128
 start=32+2*fat
@@ -51,7 +51,7 @@ def adddir(tree,parent):
    img[offset(k):offset(k)+len(data)]=data;b+=entry(short,0x20,k,len(data))
  assert len(b)<=4096;img[offset(a):offset(a)+len(b)]=b
  return a
-efi=media/'EFI/Boot/bootaa64.efi' if real else P('inputs/check.efi')
+efi=media/'EFI/Boot/bootaa64.efi' if real else P('../inputs/check.efi')
 data=efi.read_bytes();pe=struct.unpack_from('<I',data,60)[0];assert data[pe:pe+6]==b'PE\0\0\x64\xaa'
 tree={'EFI':{'BOOT':{'BOOTAA64.EFI':efi}}}
 if real:

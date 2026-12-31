@@ -17,7 +17,7 @@ def sections(f):
   yield f[p+3],f[p+4:p+n]
   p+=(n+3)&~3
 if __name__=='__main__':
- b=P('inputs/AAVMF_CODE.no-secboot.fd').read_bytes()
+ b=P('../inputs/AAVMF_CODE.no-secboot.fd').read_bytes()
  b=b[b.index(b'_FVH')-40:]
  print(b[:80].hex())
  for f in fv(b):
